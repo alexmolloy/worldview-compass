@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Worldview Compass &mdash; Set 2</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --surface2: #232733;
+    --border: #2e3345;
+    --text: #e8e6e1;
+    --text-dim: #9a97a0;
+    --gold: #d4a84b;
+    --gold-dim: #a07c30;
+    --accent1: #6b8afd;
+    --accent2: #f97066;
+    --accent3: #4ecdc4;
+    --accent4: #c084fc;
+    --accent5: #fbbf24;
+    --accent6: #fb7185;
+    --compare: #4ecdc4;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 40px 24px;
+  }
+
+  /* LANDING */
+  #landing { text-align: center; padding-top: 10vh; }
+  #landing h1 {
+    font-family: 'Crimson Pro', serif;
+    font-size: 3.2rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+  #landing .set-badge {
+    display: inline-block;
+    background: var(--accent2);
+    color: var(--bg);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  #landing .subtitle {
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    color: var(--text-dim);
+    font-size: 1.15rem;
+    margin-bottom: 36px;
+  }
+  #landing .intro {
+    font-size: 1.05rem;
+    color: var(--text);
+    max-width: 540px;
+    margin: 0 auto 16px;
+  }
+  #landing .dimensions-preview {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 28px auto;
+    max-width: 500px;
+  }
+  .dim-chip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+  }
+  .meta {
+    color: var(--gold);
+    font-size: 0.95rem;
+    margin-bottom: 36px;
+  }
+  .btn-primary {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.2rem;
+    background: var(--gold);
+    color: var(--bg);
+    border: none;
+    padding: 16px 48px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 600;
+  }
+  .btn-primary:hover { background: #e0b85c; transform: translateY(-1px); }
+
+  /* QUIZ */
+  #quiz { display: none; }
+  .progress-bar {
+    width: 100%;
+    height: 4px;
+    background: var(--surface);
+    border-radius: 2px;
+    margin-bottom: 40px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent2), var(--gold));
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+  .q-number {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .q-text {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.55rem;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 32px;
+    color: var(--text);
+  }
+  .q-source {
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    margin-top: -24px;
+    margin-bottom: 28px;
+    font-style: italic;
+  }
+  .options { display: flex; flex-direction: column; gap: 14px; }
+  .option-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    color: var(--text);
+    font-size: 1rem;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s;
+    line-height: 1.5;
+  }
+  .option-btn:hover {
+    border-color: var(--gold-dim);
+    background: var(--surface2);
+    transform: translateX(4px);
+  }
+
+  /* RESULTS */
+  #results { display: none; text-align: center; }
+  .result-type {
+    font-family: 'Crimson Pro', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .result-tagline {
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--text-dim);
+    margin-bottom: 32px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .radar-container {
+    width: 380px;
+    height: 380px;
+    margin: 0 auto 40px;
+    position: relative;
+  }
+  .radar-container svg { width: 100%; height: 100%; }
+
+  .dim-results {
+    text-align: left;
+    margin-bottom: 40px;
+  }
+  .dim-results h3 {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.4rem;
+    color: var(--gold);
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  .dim-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+    gap: 12px;
+  }
+  .dim-label-left, .dim-label-right {
+    font-size: 0.82rem;
+    font-weight: 600;
+    width: 72px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .dim-label-left { text-align: right; }
+  .dim-label-right { text-align: left; }
+  .dim-bar-container {
+    flex: 1;
+    height: 8px;
+    background: var(--surface);
+    border-radius: 4px;
+    position: relative;
+    overflow: visible;
+  }
+  .dim-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    position: absolute;
+    top: 0;
+    transition: width 0.6s ease;
+  }
+  .dim-marker {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid var(--bg);
+    transition: left 0.6s ease;
+    z-index: 2;
+  }
+  .dim-marker.compare-marker {
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--compare);
+    background: var(--compare) !important;
+    z-index: 3;
+  }
+
+  .result-description {
+    text-align: left;
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 32px;
+    border-left: 3px solid var(--gold);
+  }
+  .result-description p {
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 12px;
+  }
+  .result-description p:last-child { margin-bottom: 0; }
+
+  .challenge-box {
+    background: var(--surface2);
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 36px;
+    border: 1px solid var(--border);
+  }
+  .challenge-box .label {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 8px;
+  }
+  .challenge-box p {
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  /* SHARE & COMPARE */
+  .share-section {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 24px;
+  }
+  .share-section h3 {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .code-display {
+    font-family: monospace;
+    font-size: 1.3rem;
+    background: var(--bg);
+    padding: 12px 20px;
+    border-radius: 8px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 12px;
+    display: inline-block;
+  }
+  .btn-secondary {
+    font-size: 0.9rem;
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold-dim);
+    padding: 10px 24px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin: 4px;
+  }
+  .btn-secondary:hover { background: rgba(212,168,75,0.1); }
+  .compare-input-section {
+    margin-top: 16px;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .compare-input-section input {
+    font-family: monospace;
+    font-size: 1rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 16px;
+    border-radius: 6px;
+    letter-spacing: 1px;
+    width: 200px;
+    text-align: center;
+  }
+  .compare-input-section input::placeholder { color: var(--text-dim); }
+  .compare-input-section input:focus { outline: none; border-color: var(--gold-dim); }
+
+  .compare-banner {
+    display: none;
+    background: rgba(78,205,196,0.1);
+    border: 1px solid var(--compare);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  .compare-banner .name { color: var(--compare); font-weight: 600; }
+  .compare-banner .diff-text { color: var(--text-dim); font-size: 0.9rem; margin-top: 8px; }
+
+  .divergence-section {
+    display: none;
+    text-align: left;
+    margin-bottom: 32px;
+  }
+  .divergence-section h3 {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.3rem;
+    color: var(--compare);
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .divergence-item {
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-bottom: 10px;
+    border-left: 3px solid var(--compare);
+  }
+  .divergence-item .dim-name { font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .divergence-item .dim-detail { color: var(--text-dim); font-size: 0.9rem; }
+
+  .legend {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 16px;
+    font-size: 0.85rem;
+  }
+  .legend-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .btn-restart {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    background: none;
+    border: 1px solid var(--border);
+    padding: 8px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.2s;
+  }
+  .btn-restart:hover { border-color: var(--text-dim); color: var(--text); }
+
+  .fade-in { animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Mobile-first touch targets and spacing */
+  @media (max-width: 600px) {
+    #landing { padding-top: 6vh; }
+    #landing h1 { font-size: 2.2rem; }
+    #landing .intro { font-size: 0.95rem; }
+    .q-text { font-size: 1.2rem; }
+    .q-source { font-size: 0.72rem; }
+    .option-btn {
+      padding: 22px 20px;
+      font-size: 0.95rem;
+      /* Minimum 48px touch target per WCAG */
+      min-height: 56px;
+    }
+    .options { gap: 12px; }
+    .radar-container { width: 280px; height: 280px; }
+    .result-type { font-size: 2rem; }
+    .result-tagline { font-size: 1rem; }
+    .container { padding: 20px 14px; }
+    .dim-label-left, .dim-label-right { width: 52px; font-size: 0.7rem; }
+    .dim-row { gap: 8px; }
+    .share-section { padding: 20px 16px; }
+    .code-display { font-size: 1.1rem; letter-spacing: 1.5px; padding: 10px 14px; }
+    .compare-input-section { flex-direction: column; align-items: center; }
+    .compare-input-section input { width: 100%; max-width: 240px; }
+    .result-description { padding: 20px 18px; }
+    .challenge-box { padding: 18px; }
+    .btn-primary { padding: 16px 36px; font-size: 1.1rem; width: 100%; max-width: 320px; }
+    .btn-secondary { padding: 12px 20px; }
+    .meta { font-size: 0.85rem; }
+    .dimensions-preview { gap: 8px; }
+    .dim-chip { font-size: 0.78rem; padding: 5px 12px; }
+  }
+
+  @media (max-width: 380px) {
+    #landing h1 { font-size: 1.9rem; }
+    .q-text { font-size: 1.1rem; }
+    .radar-container { width: 240px; height: 240px; }
+    .container { padding: 16px 10px; }
+    .dim-label-left, .dim-label-right { width: 44px; font-size: 0.65rem; }
+  }
+
+  /* Prevent text selection on buttons for clean tapping */
+  .option-btn, .btn-primary, .btn-secondary, .btn-restart {
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- LANDING -->
+  <div id="landing">
+    <h1>Worldview Compass</h1>
+    <div class="set-badge">Set 2 &mdash; Dilemmas Edition</div>
+    <p class="subtitle">Classic thought experiments. Hard choices. No middle ground.</p>
+    <p class="intro">This version uses famous philosophical dilemmas and extreme scenarios to force you off the fence. Most questions give you only two or three options. You will be uncomfortable. That's the point.</p>
+    <p class="intro">Take it with someone and find out what you actually disagree about.</p>
+    <div class="dimensions-preview">
+      <span class="dim-chip">Order &harr; Liberty</span>
+      <span class="dim-chip">Roots &harr; Horizon</span>
+      <span class="dim-chip">Fate &harr; Will</span>
+      <span class="dim-chip">Reason &harr; Instinct</span>
+      <span class="dim-chip">Essence &harr; Invention</span>
+      <span class="dim-chip">Sacred &harr; Secular</span>
+    </div>
+    <p class="meta">25 dilemmas &middot; About 5 minutes &middot; No comfortable answers</p>
+    <button class="btn-primary" onclick="startQuiz()">Begin &rarr;</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="q-number" id="qNumber"></div>
+    <div class="q-text" id="qText"></div>
+    <div class="q-source" id="qSource"></div>
+    <div class="options" id="optionsContainer"></div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results">
+    <div class="result-type" id="resultType"></div>
+    <div class="result-tagline" id="resultTagline"></div>
+    <div class="legend" id="radarLegend">
+      <span><span class="legend-dot" style="background:var(--gold)"></span>You</span>
+    </div>
+    <div class="radar-container"><svg id="radarSvg" viewBox="0 0 380 380"></svg></div>
+    <div class="compare-banner" id="compareBanner">
+      <span>Comparing with <span class="name" id="compareName">a friend</span></span>
+      <div class="diff-text" id="compareDiffText"></div>
+    </div>
+    <div class="divergence-section" id="divergenceSection">
+      <h3>Where You Diverge</h3>
+      <div id="divergenceList"></div>
+    </div>
+    <div class="dim-results">
+      <h3>Your Six Dimensions</h3>
+      <div id="dimBars"></div>
+    </div>
+    <div class="result-description" id="resultDesc"></div>
+    <div class="challenge-box">
+      <div class="label">Your Blind Spot</div>
+      <p id="challengeText"></p>
+    </div>
+    <div class="share-section">
+      <h3>Share &amp; Compare</h3>
+      <p style="color:var(--text-dim);font-size:0.9rem;margin-bottom:12px;">Give this code to a friend who's taken the quiz:</p>
+      <div class="code-display" id="shareCode"></div><br>
+      <button class="btn-secondary" onclick="copyCode()">Copy Code</button>
+      <div class="compare-input-section">
+        <input type="text" id="friendCode" placeholder="Friend's code" maxlength="16" />
+        <button class="btn-secondary" onclick="compareResults()" style="border-color:var(--compare);color:var(--compare);">Compare</button>
+        <button class="btn-secondary" onclick="clearCompare()" id="clearBtn" style="display:none;">Clear</button>
+      </div>
+    </div>
+    <button class="btn-restart" onclick="restart()">Retake the Quiz</button>
+  </div>
+</div>
+
+<script>
+const DIMS = [
+  { id: 'order_liberty',     left: 'Order',    right: 'Liberty',   color: '#6b8afd' },
+  { id: 'roots_horizon',     left: 'Roots',    right: 'Horizon',   color: '#f97066' },
+  { id: 'fate_will',         left: 'Fate',     right: 'Will',      color: '#4ecdc4' },
+  { id: 'reason_instinct',   left: 'Reason',   right: 'Instinct',  color: '#c084fc' },
+  { id: 'essence_invention', left: 'Essence',  right: 'Invention', color: '#fbbf24' },
+  { id: 'sacred_secular',    left: 'Sacred',   right: 'Secular',   color: '#fb7185' },
+];
+
+// ======================= SET 2: DILEMMAS =======================
+const QUESTIONS = [
+
+  // ═══ ORDER / LIBERTY ═══
+
+  {
+    text: "The city of Omelas is a paradise \u2014 no war, no poverty, no cruelty. But its happiness depends on one child being kept in permanent suffering in a basement. Everyone knows. Do you stay in Omelas?",
+    source: "After Ursula K. Le Guin, \u201CThe Ones Who Walk Away from Omelas\u201D",
+    options: [
+      { text: "Stay. One child\u2019s suffering against an entire civilization\u2019s flourishing \u2014 the math is tragic but clear.", scores: { order_liberty: -3 } },
+      { text: "Walk away. No paradise built on that foundation is worth living in.", scores: { order_liberty: 3 } },
+    ]
+  },
+  {
+    text: "A bomb will kill a thousand people. You have the bomber in custody. He won\u2019t talk. Torture would almost certainly get the information in time. Do you authorize it?",
+    source: "The ticking time bomb problem",
+    options: [
+      { text: "Yes. A thousand lives outweigh one person\u2019s suffering. I\u2019ll carry the moral weight.", scores: { order_liberty: -3 } },
+      { text: "No. The line against torture holds, or nothing holds. You can\u2019t build justice on cruelty.", scores: { order_liberty: 3 } },
+      { text: "Yes \u2014 but only if I do it myself, and face full legal consequences after.", scores: { order_liberty: -1 } },
+    ]
+  },
+  {
+    text: "Your closest friend has been living under a false identity for 15 years \u2014 undocumented, but a good person, great parent, pillar of the community. The authorities come asking questions. Do you lie to protect them?",
+    source: "",
+    options: [
+      { text: "Yes. Loyalty to people I love comes before loyalty to the law.", scores: { order_liberty: 3 } },
+      { text: "No. I\u2019d help them every legal way I can, but I won\u2019t lie to authorities. The system has to mean something.", scores: { order_liberty: -3 } },
+      { text: "I refuse to answer. I won\u2019t betray them, but I won\u2019t lie either.", scores: { order_liberty: 1 } },
+    ]
+  },
+  {
+    text: "A government announces that everyone must give 75% of their income for 10 years. In return, poverty, homelessness, and hunger will be permanently eliminated. It would actually work. Do you support it?",
+    source: "",
+    options: [
+      { text: "Yes. Ending that much suffering is worth almost any sacrifice.", scores: { order_liberty: -3 } },
+      { text: "No. You cannot build a just society by seizing what people earned. Even for a good cause, that\u2019s tyranny.", scores: { order_liberty: 3 } },
+    ]
+  },
+
+  // ═══ ROOTS / HORIZON ═══
+
+  {
+    text: "A button will permanently erase all religion from human history. Gone: every holy war, inquisition, and act of persecution. Also gone: the cathedrals, the music, the moral frameworks, the community. Do you press it?",
+    source: "",
+    options: [
+      { text: "Press it. The suffering religion has caused outweighs everything it\u2019s built.", scores: { roots_horizon: 3 } },
+      { text: "Don\u2019t press it. You\u2019d be erasing most of what makes civilization meaningful.", scores: { roots_horizon: -3 } },
+    ]
+  },
+  {
+    text: "Earth is dying. A ship can carry 10,000 people to a habitable planet. Eight billion stay behind and die within a century. The species survives, but almost everyone you know doesn\u2019t. Do you launch the ship?",
+    source: "",
+    options: [
+      { text: "Launch. The survival of the species matters more than any single generation, however painful.", scores: { roots_horizon: 3 } },
+      { text: "Don\u2019t launch. A humanity that abandons its own people to save itself isn\u2019t worth saving.", scores: { roots_horizon: -3 } },
+      { text: "Launch \u2014 but the 10,000 should be chosen by lottery, not merit. No one gets to play God.", scores: { roots_horizon: 1 } },
+    ]
+  },
+  {
+    text: "Your country votes to scrap its 250-year-old constitution and write a brand new one. The old one was written by slaveholders in a radically different era. The new one would be drafted by the best minds alive today. Good idea?",
+    source: "After Jefferson\u2019s argument that constitutions should expire every generation",
+    options: [
+      { text: "Terrible idea. Constitutions earn authority through survival and time. Starting over is reckless.", scores: { roots_horizon: -3 } },
+      { text: "Great idea. We shouldn\u2019t be governed by the dead. Every generation deserves its own social contract.", scores: { roots_horizon: 3 } },
+      { text: "Amend the old one ruthlessly, but keep the architecture. Continuity has value; reverence doesn\u2019t.", scores: { roots_horizon: -1 } },
+    ]
+  },
+  {
+    text: "A pill gives you the accumulated wisdom of a 90-year-old \u2014 but permanently erases your childhood memories. Everything before age 18: gone. Would you take it?",
+    source: "",
+    options: [
+      { text: "Never. My memories are who I am. Wisdom without roots is just data.", scores: { roots_horizon: -3 } },
+      { text: "Yes. Wisdom is more valuable than nostalgia. I\u2019d become more than I was.", scores: { roots_horizon: 3 } },
+    ]
+  },
+
+  // ═══ FATE / WILL ═══
+
+  {
+    text: "A system can predict violent crimes with 95% accuracy before they happen. Police can intervene hours before the crime occurs. Do you deploy it?",
+    source: "After Philip K. Dick, \u201CThe Minority Report\u201D",
+    options: [
+      { text: "Yes. Preventing 95% of violent crimes saves thousands of lives. The 5% error rate is tragic but worth it.", scores: { fate_will: -3 } },
+      { text: "No. You cannot punish someone for something they haven\u2019t done. The future has to remain open.", scores: { fate_will: 3 } },
+    ]
+  },
+  {
+    text: "Identical twins separated at birth. One raised in wealth, one in poverty. At 40, the wealthy twin is a CEO. The poor twin is in prison. Same DNA. Different lives. Who\u2019s responsible for the difference?",
+    source: "",
+    options: [
+      { text: "The system. Same raw material, opposite outcomes. Circumstance is destiny.", scores: { fate_will: -3 } },
+      { text: "Each twin. Millions escape poverty. The one in prison made choices that the other didn\u2019t.", scores: { fate_will: 3 } },
+      { text: "Circumstance loaded the gun. Choices pulled the trigger. Both are responsible, but not equally.", scores: { fate_will: 1 } },
+    ]
+  },
+  {
+    text: "You receive absolute, irrefutable proof that free will is an illusion \u2014 every decision you\u2019ve ever made was fully determined by prior causes. Does this change how you live?",
+    source: "The hard determinist challenge",
+    options: [
+      { text: "No. Even if it\u2019s true, I have no choice but to act as if my choices matter. The illusion is load-bearing.", scores: { fate_will: 3 } },
+      { text: "Yes. It would make me radically more compassionate. No one truly deserves punishment \u2014 or credit.", scores: { fate_will: -3 } },
+    ]
+  },
+  {
+    text: "A friend pours five years and their life savings into a business that fails catastrophically. They say: \u201CI did everything right \u2014 the world just didn\u2019t cooperate.\u201D What do you honestly think?",
+    source: "",
+    options: [
+      { text: "They\u2019re making excuses. If you do everything right, you find a way to make it work. Failure means something was wrong.", scores: { fate_will: 3 } },
+      { text: "They might be right. You can play a perfect hand and still lose. That\u2019s not an excuse \u2014 it\u2019s reality.", scores: { fate_will: -3 } },
+      { text: "The truth is probably something they can\u2019t see yet. Not bad luck, not bad character \u2014 blind spots.", scores: { fate_will: 1 } },
+    ]
+  },
+
+  // ═══ REASON / INSTINCT ═══
+
+  {
+    text: "An AI is now more accurate than any human doctor at diagnosis. But it can\u2019t explain its reasoning \u2014 it just gives answers. It\u2019s right 99.2% of the time. Would you trust it with a life-or-death diagnosis over a human doctor who\u2019s right 94% of the time?",
+    source: "The black-box problem in machine learning",
+    options: [
+      { text: "Yes. 99.2 beats 94. If it saves more lives, I don\u2019t need to understand why.", scores: { reason_instinct: -3 } },
+      { text: "No. I need to understand the reasoning before I trust something with my life. A right answer I can\u2019t interrogate is dangerous.", scores: { reason_instinct: 3 } },
+    ]
+  },
+  {
+    text: "You have a powerful bad feeling about someone your best friend is about to marry. No evidence. They seem great on paper. Everyone else loves them. Do you say something?",
+    source: "",
+    options: [
+      { text: "Yes. I trust my gut, and I\u2019d never forgive myself if I stayed quiet and I was right.", scores: { reason_instinct: 3 } },
+      { text: "No. Without evidence I\u2019m just projecting. Gut feelings have ruined more relationships than they\u2019ve saved.", scores: { reason_instinct: -3 } },
+    ]
+  },
+  {
+    text: "You\u2019re on a jury. The evidence clearly says guilty. But sitting in the courtroom, looking at the defendant, every fiber of your being says they\u2019re innocent. How do you vote?",
+    source: "",
+    options: [
+      { text: "Guilty. Evidence is what courts are for. My feelings have no place here.", scores: { reason_instinct: -3 } },
+      { text: "Not guilty. I cannot convict someone my whole being tells me is innocent. Something is wrong with the evidence.", scores: { reason_instinct: 3 } },
+      { text: "I hold out for more deliberation. If my gut is screaming this loud, the evidence might be missing something.", scores: { reason_instinct: 1 } },
+    ]
+  },
+  {
+    text: "A friend quits a secure, well-paying job to pursue art. They can\u2019t explain why except that it \u201Cfeels necessary.\u201D They have a family to support. Brave or reckless?",
+    source: "",
+    options: [
+      { text: "Brave. Some callings can\u2019t be justified on a spreadsheet. If you ignore that voice long enough, it kills something in you.", scores: { reason_instinct: 3 } },
+      { text: "Reckless. You have obligations that don\u2019t evaporate because you had an epiphany. Feelings aren\u2019t a plan.", scores: { reason_instinct: -3 } },
+      { text: "Brave in impulse, reckless in execution. Honor the calling, but don\u2019t blow up your family to do it.", scores: { reason_instinct: -1 } },
+    ]
+  },
+
+  // ═══ ESSENCE / INVENTION ═══
+
+  {
+    text: "You can plug into a machine that gives you a perfect life \u2014 deep love, meaningful work, rich experiences. You\u2019ll never know it\u2019s fake. Everything feels completely, absolutely real. Do you plug in?",
+    source: "Robert Nozick\u2019s Experience Machine",
+    options: [
+      { text: "No. A simulated life isn\u2019t a life, no matter how good it feels. Something real is lost.", scores: { essence_invention: -3 } },
+      { text: "Yes. If the experience is indistinguishable from reality, the distinction is meaningless. Experience is all there is.", scores: { essence_invention: 3 } },
+    ]
+  },
+  {
+    text: "Scientists can genetically engineer your future child to be healthier, smarter, and more emotionally resilient. No side effects. Do you do it?",
+    source: "After the designer baby debate",
+    options: [
+      { text: "No. There\u2019s something about the randomness of being human that we shouldn\u2019t engineer away. A designed person is a diminished person.", scores: { essence_invention: -3 } },
+      { text: "Yes. We vaccinate, educate, and feed our children the best we can. This is the same instinct, taken further.", scores: { essence_invention: 3 } },
+      { text: "Health, yes. Intelligence and personality, no. There\u2019s a line between healing and designing.", scores: { essence_invention: -1 } },
+    ]
+  },
+  {
+    text: "A company creates a perfect clone of your deceased mother. Same memories (implanted), same personality, same voice, same laugh. She thinks she\u2019s your mother. Can you love her?",
+    source: "",
+    options: [
+      { text: "No. Love requires continuity, not duplication. This is a copy, and a copy isn\u2019t her.", scores: { essence_invention: -3 } },
+      { text: "Yes \u2014 or at least, I could learn to. If she feels like my mother and I feel like her child, what more is love than that?", scores: { essence_invention: 3 } },
+    ]
+  },
+  {
+    text: "Every cell in your body is replaced over roughly seven years. Your memories shift and distort over time. Your beliefs at 40 might contradict your beliefs at 20. Are you the same person you were a decade ago?",
+    source: "The Ship of Theseus, applied to the self",
+    options: [
+      { text: "Yes. Something essential persists through all the changes \u2014 call it a soul, a core, a self. I am continuous.", scores: { essence_invention: -3 } },
+      { text: "No. \u201CI\u201D is a story I tell to connect a series of different people who happen to share a body. And that\u2019s fine.", scores: { essence_invention: 3 } },
+      { text: "The question is the answer. The self is the thing that keeps asking whether it\u2019s still itself.", scores: { essence_invention: -1 } },
+    ]
+  },
+
+  // ═══ SACRED / SECULAR ═══
+
+  {
+    text: "A pill eliminates your capacity for suffering \u2014 but also your capacity for awe, deep love, and transcendence. You\u2019ll be permanently content. Never anguished. Never moved. Do you take it?",
+    source: "",
+    options: [
+      { text: "No. I\u2019d rather suffer and feel everything than be flatlined into contentment. The depths are where meaning lives.", scores: { sacred_secular: -3 } },
+      { text: "Yes. Romanticizing suffering is a luxury of people who haven\u2019t had enough of it. Give me the peace.", scores: { sacred_secular: 3 } },
+    ]
+  },
+  {
+    text: "You\u2019re the last person alive on Earth. A Rembrandt hangs in a museum no one will ever visit again. Does the painting still matter?",
+    source: "The \u201Clast man\u201D argument for intrinsic value",
+    options: [
+      { text: "Yes. Beauty is real whether or not anyone is there to see it. Something is present in that painting beyond pigment.", scores: { sacred_secular: -3 } },
+      { text: "No. Without a mind to experience it, it\u2019s canvas and oil. Meaning requires someone to mean it to.", scores: { sacred_secular: 3 } },
+    ]
+  },
+  {
+    text: "Is it wrong to desecrate a grave if absolutely no one will ever know? Not the dead, not any living person, not you in the future. No consequences whatsoever.",
+    source: "A test for moral realism",
+    options: [
+      { text: "Yes. Some things are wrong in themselves, regardless of who\u2019s watching. Morality isn\u2019t a function of consequences.", scores: { sacred_secular: -3 } },
+      { text: "No. Morality exists between conscious beings. With no one affected, there\u2019s no moral question \u2014 just squeamishness.", scores: { sacred_secular: 3 } },
+      { text: "It feels wrong, and the fact that I can\u2019t rationally justify that feeling tells me something important about what morality actually is.", scores: { sacred_secular: -1 } },
+    ]
+  },
+  {
+    text: "An advanced alien civilization makes contact. They\u2019ve eliminated disease, poverty, and death. But they have no concept of art, music, love, or worship. They find these things puzzling \u2014 vestigial impulses from a primitive stage. Have they surpassed us, or lost something essential?",
+    source: "",
+    options: [
+      { text: "Lost something essential. A civilization without art, love, or wonder has solved the wrong problems.", scores: { sacred_secular: -3 } },
+      { text: "Surpassed us. Art and worship are beautiful coping mechanisms for suffering. Eliminate suffering, and you don\u2019t need the cope.", scores: { sacred_secular: 3 } },
+      { text: "Neither. They\u2019re just alien. Projecting our values onto a different species tells us about ourselves, not them.", scores: { sacred_secular: 1 } },
+    ]
+  },
+
+  // ═══ CROSS-CUTTING ═══
+
+  {
+    text: "Five strangers will die unless you physically push one stranger off a bridge into the path of a trolley. The math is identical to pulling a lever \u2014 but you have to use your hands. Do you push?",
+    source: "Judith Jarvis Thomson\u2019s footbridge variant of the trolley problem",
+    options: [
+      { text: "Push. Five lives versus one. The math doesn\u2019t change because it\u2019s physical. Squeamishness isn\u2019t morality.", scores: { reason_instinct: -2, order_liberty: -1 } },
+      { text: "Don\u2019t push. There\u2019s a real moral difference between letting people die and killing someone with your hands. My revulsion is telling me something my logic isn\u2019t.", scores: { reason_instinct: 2, sacred_secular: -1 } },
+    ]
+  },
+];
+
+// ======================= ARCHETYPES =======================
+const ARCHETYPES = [
+  {
+    name: "The Architect",
+    tagline: "You believe good systems make good lives \u2014 and someone has to design them.",
+    match: s => (s.order_liberty < 40 && s.reason_instinct < 45),
+    desc: "You\u2019re drawn to order not because you fear freedom, but because you\u2019ve seen what happens without it. You trust systems, evidence, and institutional design over individual impulse. When the hard dilemmas come, you reach for the calculus: what produces the best outcome for the most people? You\u2019d probably have stayed in Omelas \u2014 not because you\u2019re cruel, but because you take the math seriously when others look away.",
+    challenge: "Your willingness to make hard trades is a strength. But the people who torture prisoners and surveil citizens and sacrifice children all think they\u2019re doing the math correctly too. At what point does your pragmatism become something you wouldn\u2019t recognize?"
+  },
+  {
+    name: "The Maverick",
+    tagline: "You trust yourself over any institution, tradition, or consensus.",
+    match: s => (s.order_liberty > 60 && s.fate_will > 55),
+    desc: "You walked away from Omelas without looking back. Individual freedom isn\u2019t a preference for you \u2014 it\u2019s a bedrock conviction. No amount of collective good justifies crushing one person\u2019s rights, and you\u2019re suspicious of anyone making that argument. You believe in agency, self-determination, and the right to be wrong on your own terms.",
+    challenge: "Your instinct to protect individual freedom is powerful. But you live in a world where some problems \u2014 climate, poverty, pandemics \u2014 can only be solved collectively. If your freedom is non-negotiable, who pays the cost of the problems that freedom alone can\u2019t fix?"
+  },
+  {
+    name: "The Keeper",
+    tagline: "You believe the past holds truths the present has forgotten.",
+    match: s => (s.roots_horizon < 40 && s.essence_invention < 45),
+    desc: "You didn\u2019t press the button on religion. You wouldn\u2019t rewrite the constitution. You understand something many don\u2019t: that the things which have survived centuries usually survived for reasons we\u2019ve forgotten, and destroying them in a fit of confidence is how civilizations die. You believe in continuity, essence, and the idea that some things are given, not invented.",
+    challenge: "The traditions you defend survived partly through wisdom, partly through force, and partly through inertia. How do you tell which is which? And if a tradition causes real suffering right now, how long must people wait for it to evolve on its own?"
+  },
+  {
+    name: "The Pioneer",
+    tagline: "You believe we\u2019re building the future, not inheriting the past.",
+    match: s => (s.roots_horizon > 60 && s.essence_invention > 55),
+    desc: "You pressed the button. You\u2019d launch the ship. You\u2019d rewrite the constitution. Not because you\u2019re careless with the past, but because you believe the future is where the real action is. You trust invention over inheritance, possibility over precedent, and you\u2019d rather make a bold mistake than a cautious one.",
+    challenge: "Your confidence in progress is energizing. But some of what you\u2019re racing past was load-bearing. The people who wrote that constitution, built those traditions, and told those religious stories weren\u2019t all fools. How do you know which parts of the old world you can safely demolish?"
+  },
+  {
+    name: "The Mystic",
+    tagline: "You sense depth in the world that most people walk right past.",
+    match: s => (s.sacred_secular < 35 && s.reason_instinct > 50),
+    desc: "You wouldn\u2019t take the contentment pill. The painting matters even when no one\u2019s looking. Desecrating the grave is wrong even if no one knows. You live in a world that has depth, weight, and meaning that can\u2019t be reduced to mechanism. Your moral compass points somewhere real \u2014 even when you can\u2019t explain where.",
+    challenge: "The depth you sense might be real. But \u201Cit feels sacred\u201D has been used to justify everything from cathedrals to crusades. If your moral intuitions can\u2019t be interrogated by reason, how do you know they\u2019re guiding you toward truth and not just toward what\u2019s comfortable?"
+  },
+  {
+    name: "The Empiricist",
+    tagline: "You trust what can be tested, measured, and shown.",
+    match: s => (s.sacred_secular > 60 && s.reason_instinct < 45),
+    desc: "You took the AI\u2019s diagnosis. You\u2019d vote guilty on the evidence. You think the painting is just canvas when no one\u2019s looking, and meaning is something minds create, not something the universe contains. This isn\u2019t coldness \u2014 it\u2019s clarity. You believe the best way to help people is to see the world as it actually is, not as you wish it were.",
+    challenge: "Your clarity is admirable, but evidence is always filtered through a frame. The frame you\u2019re using right now \u2014 materialism, empiricism, consequentialism \u2014 is a choice, not a discovery. What falls outside it that you might be systematically unable to see?"
+  },
+  {
+    name: "The Stoic",
+    tagline: "You see the forces at work and stand firm within them.",
+    match: s => (s.fate_will < 40 && s.order_liberty < 50),
+    desc: "You know the twins\u2019 story is about the system, not the individuals. You took the proof of determinism and became more compassionate, not less. You understand that much of life is shaped by forces we didn\u2019t choose \u2014 and rather than raging against that, you find it clarifying. Acceptance isn\u2019t weakness. It\u2019s the beginning of useful action.",
+    challenge: "The line between acceptance and resignation is thinner than you think. If every failure is circumstance and every success is luck, where does accountability live? And if you never hold people responsible for their outcomes, do you also deny them credit for their courage?"
+  },
+  {
+    name: "The Romantic",
+    tagline: "You believe the heart knows things the mind can\u2019t reach.",
+    match: s => (s.reason_instinct > 55 && s.sacred_secular < 50 && s.fate_will > 45),
+    desc: "You\u2019d speak up about the wedding. You refused the Experience Machine. You wouldn\u2019t push the man off the bridge \u2014 and you think your revulsion is telling you something important. You trust the signals your body and heart send, especially when they contradict what logic says you should do. Not every truth fits in an argument.",
+    challenge: "Your sensitivity is a gift, but intensity isn\u2019t the same as insight. The gut feeling about the wedding could be jealousy. The revulsion at the bridge could be cowardice dressed as morality. How do you tell the difference between wisdom and emotional weather?"
+  },
+  {
+    name: "The Revolutionary",
+    tagline: "You see what\u2019s broken and you want to build something new.",
+    match: s => (s.order_liberty > 55 && s.roots_horizon > 55 && s.fate_will > 50),
+    desc: "You\u2019d rewrite the constitution, launch the ship, and engineer the children. Not because you\u2019re reckless, but because you believe human agency is real and the future is ours to build. You\u2019re impatient with anyone who says \u201Cthis is how it\u2019s always been\u201D as if that\u2019s an argument. It\u2019s not. It\u2019s a confession.",
+    challenge: "Your confidence in building the new is exhilarating. But every revolutionary in history thought they were the ones who\u2019d get it right this time. What makes you different from the ones who didn\u2019t?"
+  },
+  {
+    name: "The Sage",
+    tagline: "You see truth in the tensions \u2014 and resist collapsing them.",
+    match: s => true,
+    desc: "These dilemmas were designed to force you to a side, and you kept finding the space between. That\u2019s not indecision \u2014 it\u2019s a genuine philosophical position. You believe the deepest truths often live in the tension between extremes, and you resist the pressure to collapse complexity into slogans.",
+    challenge: "Balance can become its own kind of evasion. These questions were uncomfortable on purpose. If you always find the middle, you might be avoiding the parts of yourself that have already chosen a side."
+  },
+];
+
+// ======================= STATE =======================
+let currentQ = 0;
+let rawScores = {};
+let finalScores = {};
+let compareScores = null;
+
+function initScores() {
+  rawScores = {};
+  DIMS.forEach(d => rawScores[d.id] = 0);
+}
+
+// ======================= QUIZ ENGINE =======================
+function startQuiz() {
+  currentQ = 0;
+  initScores();
+  document.getElementById('landing').style.display = 'none';
+  document.getElementById('results').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[currentQ];
+  const total = QUESTIONS.length;
+  document.getElementById('progressFill').style.width = ((currentQ / total) * 100) + '%';
+  document.getElementById('qNumber').textContent = `QUESTION ${currentQ + 1} OF ${total}`;
+  document.getElementById('qText').textContent = q.text;
+  document.getElementById('qSource').textContent = q.source || '';
+  document.getElementById('qSource').style.display = q.source ? 'block' : 'none';
+
+  const container = document.getElementById('optionsContainer');
+  const shuffled = q.options.map((o, i) => ({ ...o, origIdx: i }));
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  container.innerHTML = shuffled.map((opt, i) =>
+    `<button class="option-btn fade-in" style="animation-delay:${i * 60}ms" onclick="selectAnswer(${JSON.stringify(opt.scores).replace(/"/g, '&quot;')})">${opt.text}</button>`
+  ).join('');
+}
+
+function selectAnswer(scores) {
+  for (const [dim, val] of Object.entries(scores)) {
+    rawScores[dim] += val;
+  }
+  currentQ++;
+  if (currentQ < QUESTIONS.length) {
+    renderQuestion();
+  } else {
+    calculateResults();
+  }
+}
+
+// ======================= SCORING =======================
+function calculateResults() {
+  // Stronger scores in this set (+-3), ~4 questions per dim, range ~ -12 to +12
+  DIMS.forEach(d => {
+    const raw = rawScores[d.id];
+    const normalized = Math.round(50 + (raw / 12) * 50);
+    finalScores[d.id] = Math.max(2, Math.min(98, normalized));
+  });
+  showResults();
+}
+
+// ======================= RESULTS =======================
+function showResults() {
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('results').style.display = 'block';
+  document.getElementById('results').classList.add('fade-in');
+
+  const archetype = ARCHETYPES.find(a => a.match(finalScores));
+  document.getElementById('resultType').textContent = archetype.name;
+  document.getElementById('resultTagline').textContent = archetype.tagline;
+  document.getElementById('resultDesc').innerHTML = `<p>${archetype.desc}</p>`;
+  document.getElementById('challengeText').textContent = archetype.challenge;
+  document.getElementById('shareCode').textContent = encodeScores(finalScores);
+
+  drawRadar();
+  renderDimBars();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ======================= RADAR CHART =======================
+function drawRadar() {
+  const svg = document.getElementById('radarSvg');
+  const cx = 190, cy = 190, maxR = 140;
+  const n = DIMS.length;
+  let html = '';
+
+  for (let ring = 1; ring <= 4; ring++) {
+    const r = (ring / 4) * maxR;
+    const points = [];
+    for (let i = 0; i < n; i++) {
+      const angle = (Math.PI * 2 * i / n) - Math.PI / 2;
+      points.push(`${cx + r * Math.cos(angle)},${cy + r * Math.sin(angle)}`);
+    }
+    html += `<polygon points="${points.join(' ')}" fill="none" stroke="var(--border)" stroke-width="${ring === 4 ? 1.5 : 0.5}" opacity="${ring === 4 ? 0.6 : 0.3}"/>`;
+  }
+
+  for (let i = 0; i < n; i++) {
+    const angle = (Math.PI * 2 * i / n) - Math.PI / 2;
+    const x2 = cx + maxR * Math.cos(angle);
+    const y2 = cy + maxR * Math.sin(angle);
+    html += `<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="var(--border)" stroke-width="0.5" opacity="0.4"/>`;
+    const labelR = maxR + 24;
+    const lx = cx + labelR * Math.cos(angle);
+    const ly = cy + labelR * Math.sin(angle);
+    const dim = DIMS[i];
+    const score = finalScores[dim.id];
+    const label = score < 50 ? dim.left : score > 50 ? dim.right : dim.left + '/' + dim.right;
+    html += `<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" fill="${dim.color}" font-size="11" font-weight="600" font-family="Inter, sans-serif">${label}</text>`;
+  }
+
+  const yourPoints = [];
+  for (let i = 0; i < n; i++) {
+    const angle = (Math.PI * 2 * i / n) - Math.PI / 2;
+    const r = (finalScores[DIMS[i].id] / 100) * maxR;
+    yourPoints.push(`${cx + r * Math.cos(angle)},${cy + r * Math.sin(angle)}`);
+  }
+  html += `<polygon points="${yourPoints.join(' ')}" fill="rgba(212,168,75,0.15)" stroke="var(--gold)" stroke-width="2"/>`;
+  for (let i = 0; i < n; i++) {
+    const angle = (Math.PI * 2 * i / n) - Math.PI / 2;
+    const r = (finalScores[DIMS[i].id] / 100) * maxR;
+    html += `<circle cx="${cx + r * Math.cos(angle)}" cy="${cy + r * Math.sin(angle)}" r="4" fill="var(--gold)"/>`;
+  }
+
+  if (compareScores) {
+    const cPoints = [];
+    for (let i = 0; i < n; i++) {
+      const angle = (Math.PI * 2 * i / n) - Math.PI / 2;
+      const r = (compareScores[DIMS[i].id] / 100) * maxR;
+      cPoints.push(`${cx + r * Math.cos(angle)},${cy + r * Math.sin(angle)}`);
+    }
+    html += `<polygon points="${cPoints.join(' ')}" fill="rgba(78,205,196,0.1)" stroke="var(--compare)" stroke-width="2" stroke-dasharray="6,3"/>`;
+    for (let i = 0; i < n; i++) {
+      const angle = (Math.PI * 2 * i / n) - Math.PI / 2;
+      const r = (compareScores[DIMS[i].id] / 100) * maxR;
+      html += `<circle cx="${cx + r * Math.cos(angle)}" cy="${cy + r * Math.sin(angle)}" r="3" fill="var(--compare)"/>`;
+    }
+  }
+  svg.innerHTML = html;
+}
+
+// ======================= DIM BARS =======================
+function renderDimBars() {
+  const container = document.getElementById('dimBars');
+  container.innerHTML = DIMS.map(dim => {
+    const score = finalScores[dim.id];
+    let compareMarker = '';
+    if (compareScores) {
+      compareMarker = `<div class="dim-marker compare-marker" style="left:${compareScores[dim.id]}%"></div>`;
+    }
+    return `
+      <div class="dim-row">
+        <div class="dim-label-left" style="color:${dim.color}">${dim.left}</div>
+        <div class="dim-bar-container">
+          <div class="dim-bar-fill" style="left:0;width:${score}%;background:linear-gradient(90deg, ${dim.color}44, ${dim.color})"></div>
+          <div class="dim-marker" style="left:${score}%;background:${dim.color}"></div>
+          ${compareMarker}
+        </div>
+        <div class="dim-label-right" style="color:${dim.color}">${dim.right}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+// ======================= SHARE CODES =======================
+function encodeScores(scores) {
+  const vals = DIMS.map(d => Math.min(99, Math.max(0, scores[d.id])));
+  let code = '';
+  for (const v of vals) {
+    code += String.fromCharCode(65 + Math.floor(v / 4)) + String.fromCharCode(65 + (v % 4) * 6 + Math.floor(Math.random() * 6));
+  }
+  return code;
+}
+
+function decodeScores(code) {
+  if (!code || code.length < 12) return null;
+  code = code.toUpperCase().replace(/[^A-Z]/g, '');
+  if (code.length < 12) return null;
+  const scores = {};
+  for (let i = 0; i < 6; i++) {
+    const hi = code.charCodeAt(i * 2) - 65;
+    const lo = code.charCodeAt(i * 2 + 1) - 65;
+    scores[DIMS[i].id] = Math.min(98, Math.max(2, hi * 4 + Math.floor(lo / 6)));
+  }
+  return scores;
+}
+
+function copyCode() {
+  const code = document.getElementById('shareCode').textContent;
+  navigator.clipboard.writeText(code).then(() => {
+    const btn = event.target;
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = 'Copy Code', 1500);
+  }).catch(() => {
+    const el = document.createElement('textarea');
+    el.value = code;
+    document.body.appendChild(el);
+    el.select();
+    document.execCommand('copy');
+    document.body.removeChild(el);
+  });
+}
+
+// ======================= COMPARE =======================
+function compareResults() {
+  const code = document.getElementById('friendCode').value.trim();
+  const decoded = decodeScores(code);
+  if (!decoded) { alert('Invalid code \u2014 please check and try again.'); return; }
+  compareScores = decoded;
+
+  document.getElementById('compareBanner').style.display = 'block';
+  document.getElementById('divergenceSection').style.display = 'block';
+  document.getElementById('clearBtn').style.display = 'inline';
+  document.getElementById('radarLegend').innerHTML = `
+    <span><span class="legend-dot" style="background:var(--gold)"></span>You</span>
+    <span><span class="legend-dot" style="background:var(--compare)"></span>Friend</span>
+  `;
+
+  const divergences = DIMS.map(d => ({
+    dim: d,
+    diff: Math.abs(finalScores[d.id] - compareScores[d.id]),
+    yourScore: finalScores[d.id],
+    theirScore: compareScores[d.id],
+  })).sort((a, b) => b.diff - a.diff);
+
+  const avgDiff = Math.round(divergences.reduce((s, d) => s + d.diff, 0) / divergences.length);
+  let compatText = '';
+  if (avgDiff < 12) compatText = "You and your friend see the world in strikingly similar ways.";
+  else if (avgDiff < 22) compatText = "You share common ground with some real differences worth exploring.";
+  else if (avgDiff < 35) compatText = "You have meaningfully different worldviews \u2014 you\u2019d have a great argument over dinner.";
+  else compatText = "You see the world very differently. Your conversations must be electric.";
+
+  document.getElementById('compareDiffText').textContent = compatText;
+
+  const list = document.getElementById('divergenceList');
+  list.innerHTML = divergences.filter(d => d.diff > 8).slice(0, 4).map(d => {
+    const yourLabel = d.yourScore < 50 ? d.dim.left : d.dim.right;
+    const theirLabel = d.theirScore < 50 ? d.dim.left : d.dim.right;
+    const detail = yourLabel === theirLabel
+      ? `You both lean toward ${yourLabel}, but with different intensity.`
+      : `You lean toward ${yourLabel}. Your friend leans toward ${theirLabel}.`;
+    return `
+      <div class="divergence-item">
+        <div class="dim-name" style="color:${d.dim.color}">${d.dim.left} \u2194 ${d.dim.right} \u2014 ${d.diff} points apart</div>
+        <div class="dim-detail">${detail}</div>
+      </div>
+    `;
+  }).join('') || '<p style="color:var(--text-dim);text-align:center;">You\u2019re remarkably aligned \u2014 no major divergences!</p>';
+
+  drawRadar();
+  renderDimBars();
+}
+
+function clearCompare() {
+  compareScores = null;
+  document.getElementById('compareBanner').style.display = 'none';
+  document.getElementById('divergenceSection').style.display = 'none';
+  document.getElementById('clearBtn').style.display = 'none';
+  document.getElementById('friendCode').value = '';
+  document.getElementById('radarLegend').innerHTML = `<span><span class="legend-dot" style="background:var(--gold)"></span>You</span>`;
+  drawRadar();
+  renderDimBars();
+}
+
+function restart() {
+  compareScores = null;
+  finalScores = {};
+  document.getElementById('results').style.display = 'none';
+  document.getElementById('compareBanner').style.display = 'none';
+  document.getElementById('divergenceSection').style.display = 'none';
+  document.getElementById('clearBtn').style.display = 'none';
+  document.getElementById('friendCode').value = '';
+  startQuiz();
+}
+</script>
+</body>
+</html>
